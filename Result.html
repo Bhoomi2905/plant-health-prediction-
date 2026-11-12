@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Growth Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="result-card">
+
+            <h1>🌱 Plant Growth Prediction</h1>
+            <h2>Prediction Result</h2>
+
+            <div class="score">
+                <h1>{{ score }} / 100</h1>
+                <p>Predicted Plant Health Score</p>
+            </div>
+
+            <div class="status">
+                <h2>{{ status }}</h2>
+            </div>
+
+            <h3>🌿 Plant Care Suggestions</h3>
+
+            <ul>
+                {% for suggestion in suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+
+            <a href="/" class="btn">Predict Another Plant</a>
+
+        </div>
+    </div>
+
+</body>
+</html>

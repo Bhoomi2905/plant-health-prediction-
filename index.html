@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Health Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">🌱 PlantCare AI</div>
+    <span>Plant Health Prediction System</span>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <p class="tag">SMART PLANT MONITORING</p>
+
+        <h1>Plant Growth<br>Prediction</h1>
+
+        <p>
+            Analyze plant environmental conditions
+            and predict plant health using Machine Learning.
+        </p>
+
+        <a href="#prediction" class="hero-btn">
+            Start Prediction →
+        </a>
+    </div>
+
+    <div class="plant-image">🪴</div>
+
+</section>
+
+<main class="container" id="prediction">
+
+    <div class="section-heading">
+        <p class="tag">AI POWERED ANALYSIS</p>
+        <h2>Enter Plant Details</h2>
+        <p>Provide the environmental information below.</p>
+    </div>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Plant Type</label>
+                <select name="plant_type" required>
+                    {% for plant in plants %}
+                    <option value="{{ plant }}">{{ plant|replace("_", " ")|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Growing Habitat</label>
+                <select name="habitat" required>
+                    {% for habitat in habitats %}
+                    <option value="{{ habitat }}">{{ habitat|replace("_", " ")|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Season</label>
+                <select name="season" required>
+                    {% for season in seasons %}
+                    <option value="{{ season }}">{{ season|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Air Humidity (%)</label>
+                <input type="number" name="air_humidity_pct"
+                       min="0" max="100" step="0.1"
+                       placeholder="Example: 65" required>
+            </div>
+
+            <div class="field">
+                <label>Soil Humidity (%)</label>
+                <input type="number" name="soil_humidity_pct"
+                       min="0" max="100" step="0.1"
+                       placeholder="Example: 55" required>
+            </div>
+
+            <div class="field">
+                <label>Ethylene (ppm)</label>
+                <input type="number" name="ethylene_ppm"
+                       min="0" max="2.5" step="0.001"
+                       placeholder="Example: 0.8" required>
+            </div>
+
+            <div class="field">
+                <label>CO2 (ppm)</label>
+                <input type="number" name="co2_ppm"
+                       min="330" max="1250" step="0.1"
+                       placeholder="Example: 700" required>
+            </div>
+
+            <div class="field">
+                <label>O2 (%)</label>
+                <input type="number" name="o2_ppm"
+                       min="18.2" max="21.5" step="0.01"
+                       placeholder="Example: 20.5" required>
+            </div>
+
+            <div class="field">
+                <label>Light Sensor (LDR)</label>
+                <input type="number" name="ldr_on_plant"
+                       min="30" max="1023" step="1"
+                       placeholder="Example: 550" required>
+            </div>
+
+            <div class="field">
+                <label>Leaf Color Index</label>
+                <input type="number" name="leaf_color_index"
+                       min="0" max="100" step="0.1"
+                       placeholder="Example: 70" required>
+            </div>
+
+            <div class="field">
+                <label>Temperature (°C)</label>
+                <input type="number" name="temperature_c"
+                       min="8" max="38" step="0.1"
+                       placeholder="Example: 25" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="predict-btn">
+            🌿 Predict Plant Health
+        </button>
+
+    </form>
+
+</main>
+
+<footer>
+    <p>PlantCare AI | Machine Learning Based Plant Health Prediction</p>
+</footer>
+
+</body>
+</html>

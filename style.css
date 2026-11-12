@@ -1,0 +1,292 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f8f3;
+    color: #203b2b;
+}
+
+.navbar {
+    background: #163d2b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.navbar span {
+    color: #d7e8d8;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 330px;
+    background: linear-gradient(120deg, #174b32, #397d4e);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 55px 12%;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #5a9c67;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.hero .tag {
+    color: #c7e6b9;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero-content p:not(.tag) {
+    color: #e2eee4;
+    line-height: 1.7;
+}
+
+.plant-image {
+    font-size: 130px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #e1f0d7;
+    color: #174b32;
+    padding: 13px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 55px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading > p:last-child {
+    color: #758477;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5dc;
+    border-radius: 7px;
+    background: #fbfdfb;
+    font-size: 14px;
+    color: #304536;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid #78ae7c;
+    border-color: #78ae7c;
+}
+
+.predict-btn {
+    width: 100%;
+    margin-top: 35px;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #24633e;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.predict-btn:hover {
+    background: #174b32;
+}
+
+.result-container {
+    max-width: 700px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.result-card {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.result-icon {
+    font-size: 65px;
+    margin: 20px;
+}
+
+.result-card h1 {
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.score-label {
+    color: #718075;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    color: #287344;
+    margin: 12px;
+}
+
+.score small {
+    font-size: 20px;
+    color: #829184;
+}
+
+.progress {
+    height: 12px;
+    background: #e8eee7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #56a56d;
+    border-radius: 20px;
+}
+
+.status {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.healthy {
+    background: #dcf4df;
+    color: #23723b;
+}
+
+.moderate-stress {
+    background: #fff1cf;
+    color: #986b0c;
+}
+
+.high-stress {
+    background: #ffe1df;
+    color: #b33a31;
+}
+
+.result-card h3 {
+    text-align: left;
+    margin: 30px 0 15px;
+}
+
+.suggestions {
+    text-align: left;
+    line-height: 2;
+    padding-left: 25px;
+    color: #56675a;
+}
+
+footer {
+    background: #163d2b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+
+    .navbar {
+        padding: 17px 5%;
+        gap: 10px;
+    }
+
+    .navbar span {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 40px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .plant-image {
+        font-size: 65px;
+    }
+
+    .container {
+        margin: 25px 12px;
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-card {
+        padding: 25px 18px;
+    }
+}
